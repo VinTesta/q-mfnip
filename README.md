@@ -20,7 +20,7 @@ src/qmfnip/
   playground.py        experiment runner with incremental recording and resume
   evaluation.py        per-run evaluation, summaries, scaling-exponent fits
   outputs.py           experiment folders under outputs/, environment capture, LaTeX tables
-  plots.py             figures
+  plots.py             figures: notebook plots, the TikZ code of Fig. 1 and the matplotlib PDFs of Figs. 2 to 4
 tests/                 pytest suite
 notebooks/             00 to 05, see below
 outputs/               recorded experiment data, one folder per experiment
@@ -73,7 +73,7 @@ Each notebook has three sections: constants and instances, execution, evaluation
 | `02_durr_hoyer_scaling` | E1 (hypothesis H4) | Cost (oracle queries plus classical evaluations) until the optimum is measured, for Dürr–Høyer, classical search in random order and exhaustive enumeration over F_k; 30 layered unit-cost instances, 200 runs per solver and instance; fitted scaling exponents with bootstrap intervals. Reuses the stored folder if it is complete. |
 | `03_oracle_resources` | E2 and its extension | Qubits, two-qubit gates and depth of the Dicke preparation, the truth-table oracle and the arithmetic oracle, as logical circuits and transpiled to the `FakeFez` noise model, on networks with up to 70 arcs, with a power-law fit of their growth with m. The nine instances of the original E2 run are recounted as a control (deviation 8.4 of `docs/protocol.md`). |
 | `04_ibm_demo` | E3 (hypothesis H5) | Grover amplification for one instance with m = 3 and k = 1 on the ideal simulator, on `FakeFez` and on IBM hardware, for two variants: Dicke preparation over F_1 (N = 4) and uniform preparation over the hypercube (N = 8). Binomial test of the frequency of the optimal plan against 1/N. |
-| `05_article_figures` | E4 and E5 | Reads the folders in `outputs/` (no heavy computation) and writes the figures in `paper/figures/`, the generated tables in `paper/tables_en/` and `docs/results.md`. |
+| `05_article_figures` | E4 and E5 | Reads the folders in `outputs/` (no heavy computation) and writes the figures in `paper/figures/` (Fig. 1 as TikZ code, Figs. 2 to 4 as PDFs drawn with matplotlib at their printed size), the generated tables in `paper/tables_en/` and `docs/results.md`. Re-running it rewrites identical files. |
 
 Notebook 04 submits to IBM hardware only when `ALLOW_HARDWARE = True` and an IBM Quantum account is saved locally, for example with `QiskitRuntimeService.save_account(channel="ibm_quantum_platform", token=..., set_as_default=True)`; the token never goes into the notebook. Hardware access is restricted to free-plan (Open Plan) instances: `free_plan_backend` selects the free instance of the account and `sample_circuits` refuses to submit through a paid one. With the default `REUSE_EXISTING = True`, the notebook reuses the stored E3 folder, including `counts_ibm.csv`, without submitting a new job. A stored job can be fetched again by setting `RECOVER_JOB_ID`.
 
